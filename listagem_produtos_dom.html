@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listagem de Produtos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #f4f6f8;
+            color: #222;
+        }
+        h1 { text-align: center; }
+        #content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .lista-produtos {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.06);
+        }
+        .lista-produtos h2 {
+            margin: 0 0 10px;
+            font-size: 19px;
+        }
+        .lista-produtos ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Lista de Produtos</h1>
+
+    <!-- O JavaScript adicionará os produtos dentro deste container. -->
+    <div id="content"></div>
+
+    <script>
+        const containerPai = document.getElementById('content');
+
+        // Lista de produtos armazenada em um array de objetos.
+        const produtos = [
+            {
+                nome: 'Notebook',
+                marca: 'Dell',
+                preco: 3500.00,
+                quantidade: 10
+            },
+            {
+                nome: 'Mouse Gamer',
+                marca: 'Logitech',
+                preco: 150.00,
+                quantidade: 25
+            },
+            {
+                nome: 'Teclado Mecânico',
+                marca: 'Redragon',
+                preco: 280.00,
+                quantidade: 15
+            },
+            {
+                nome: 'Monitor',
+                marca: 'Samsung',
+                preco: 1200.00,
+                quantidade: 8
+            },
+            {
+                nome: 'Headset',
+                marca: 'HyperX',
+                preco: 350.00,
+                quantidade: 12
+            }
+        ];
+
+        // Percorre o array e renderiza cada produto no HTML.
+        produtos.forEach((produto) => {
+            containerPai.insertAdjacentHTML('beforeend', `
+                <div class="lista-produtos">
+                    <h2>${produto.nome}</h2>
+                    <ul>
+                        <li>Marca: ${produto.marca}</li>
+                        <li>Preço: R$ ${produto.preco.toFixed(2).replace('.', ',')}</li>
+                        <li>Quantidade: ${produto.quantidade}</li>
+                    </ul>
+                </div>
+            `);
+        });
+    </script>
+
+</body>
+</html>
